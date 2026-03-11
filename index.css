@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 228 15% 7%;
+    --foreground: 210 20% 92%;
+
+    --card: 228 15% 10%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 228 15% 10%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 228 15% 15%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 228 12% 14%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 220 70% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 228 12% 17%;
+    --input: 228 12% 17%;
+    --ring: 262 83% 58%;
+
+    --radius: 0.75rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(262, 83%, 58%), hsl(220, 70%, 55%));
+    --gradient-glow: linear-gradient(135deg, hsl(262, 83%, 58%, 0.15), hsl(220, 70%, 55%, 0.15));
+    --shadow-glow: 0 0 30px hsl(262 83% 58% / 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .gradient-bg {
+    background-image: var(--gradient-primary);
+  }
+
+  .gradient-border {
+    border-image: var(--gradient-primary) 1;
+  }
+
+  .glow-card {
+    background: var(--gradient-glow);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+}
